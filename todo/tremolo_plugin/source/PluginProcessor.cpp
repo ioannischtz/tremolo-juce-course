@@ -58,6 +58,7 @@ void PluginProcessor::prepareToPlay(double sampleRate, int expectedMaxFramesPerB
     };
     processorChain.prepare(spec);
     bypassTransitionSmoother.prepare(spec);
+    applyForcedStateFromParameters();
 }
 
 void PluginProcessor::releaseResources() {
@@ -100,6 +101,11 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
     // this code if your algorithm always overwrites all the output channels.
     for (const auto channelToClear : std::views::iota(totalNumInputChannels, totalNumOutputChannels)) {
         buffer.clear(channelToClear, 0, buffer.getNumSamples());
+    }
+
+    // acquire: pairs with the release store
+    if (stateRestorePending.exchange(false, std::memory_order_acquire)) {
+        applyForcedStateFromParameters();
     }
 
     auto& inputGain  = processorChain.template get<juce::toUnderlyingType(ProcessorIndex::inputGainIndex)>();
@@ -156,12 +162,12 @@ juce::AudioProcessorEditor* PluginProcessor::createEditor() {
 }
 
 void PluginProcessor::getStateInformation(juce::MemoryBlock& destData) {
-    juce::MemoryOutputStream outputStream{destData, true};
+    juce::MemoryOutputStream outputStream {destData, true};
     JsonSerializer::serialize(parameters, outputStream);
 }
 
 void PluginProcessor::setStateInformation(const void* data, int sizeInBytes) {
-    juce::MemoryInputStream inputStream{data, static_cast<size_t>(sizeInBytes), false};
+    juce::MemoryInputStream inputStream {data, static_cast<size_t>(sizeInBytes), false};
     const auto result = JsonSerializer::deserialize(inputStream, parameters);
 
     if (result.failed()) {
@@ -169,6 +175,11 @@ void PluginProcessor::setStateInformation(const void* data, int sizeInBytes) {
         return;
     }
 
+    // release: parameter writes must be visible before the flag
+    stateRestorePending.store(true, std::memory_order_release);
+}
+
+void PluginProcessor::applyForcedStateFromParameters() noexcept {
     bypassTransitionSmoother.setBypassForced(parameters.isBypassed.get());
 
     auto& inputGain  = processorChain.template get<juce::toUnderlyingType(ProcessorIndex::inputGainIndex)>();

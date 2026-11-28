@@ -16,7 +16,7 @@ enum class LfoWaveformShape : std::size_t {
     sine,
     triangle,
     softSquare,
-    count
+    count,
 };
 
 using WaveformShapeFunction = float (*)(float phaseTurns) noexcept;
@@ -28,7 +28,7 @@ inline float sineShape(float p) noexcept {
 // https://en.wikipedia.org/wiki/Triangle_wave general definition:
 // x(t) = 4 |t - floor(t + 3/4) + 1/4| - 1
 inline float triangleShape(float p) noexcept {
-    return 4.0f * std::abs(p - std::floor(p + 0.75f) + 0.25f) - 1.0f;
+    return (4.0f * std::abs(p - std::floor(p + 0.75f) + 0.25f)) - 1.0f;
 }
 
 inline float softSquareShape(float p) noexcept {
@@ -51,7 +51,7 @@ inline float evaluateWaveformShape(LfoWaveformShape shape, float p) noexcept {
 
 class Lfo {
   public:
-    Lfo(float waveformFadeSeconds, LfoWaveformShape initialWaveformShape, float initialRateHz)
+    Lfo(const float waveformFadeSeconds, const LfoWaveformShape initialWaveformShape, const float initialRateHz)
         : rateHz {initialRateHz},
           waveformSwitcher {waveformFadeSeconds, initialWaveformShape} {}
 
@@ -59,7 +59,7 @@ class Lfo {
     // Public Methods
     // ========
 
-    void prepare(double sampleRateHzArg) noexcept {
+    void prepare(const double sampleRateHzArg) noexcept {
         jassert(sampleRateHzArg > 0.0);
         sampleRateHz = static_cast<float>(sampleRateHzArg);
         phase.reset();
@@ -72,9 +72,13 @@ class Lfo {
         rateHz.setTargetValue(newRateHz);
     }
 
-    void setModulationRateImmediately(float newRateHz) noexcept {
+    void setModulationRateImmediately(const float newRateHz) noexcept {
         jassert(newRateHz > 0.0f);
         rateHz.setCurrentAndTargetValue(newRateHz);
+    }
+
+    void snapModulationRateToTarget() noexcept {
+        rateHz.setCurrentAndTargetValue(rateHz.getTargetValue());
     }
 
     void switchWaveformShape(const LfoWaveformShape shape) noexcept {
@@ -87,7 +91,7 @@ class Lfo {
 
     void reset() noexcept {
         phase.reset();
-        rateHz.setCurrentAndTargetValue(rateHz.getTargetValue());
+        snapModulationRateToTarget();
     }
 
     [[nodiscard]] float getNextValue() noexcept {

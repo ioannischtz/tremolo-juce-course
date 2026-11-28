@@ -32,31 +32,25 @@ class Tremolo {
 
     void selectLfoWaveformShape(LfoWaveformShape shape) noexcept {
         jassert(shape != LfoWaveformShape::count);
-        requestedWaveformShape.store(shape, std::memory_order_relaxed);
+        requestedWaveformShape = shape;
     }
 
     void setModulationRate(const float rateHz) noexcept {
         jassert(rateHz > 0.0f);
-        requestedRateHz.store(rateHz, std::memory_order_relaxed);
+        lfo.setModulationRate(rateHz);
     }
 
     void setModulationDepth(const float depth) noexcept {
         jassert(depth >= 0.0f && depth <= 1.0f);
-        requestedModulationDepth.store(depth, std::memory_order_relaxed);
+        modulationDepth.setTargetValue(depth);
     }
 
     void snapToTargets() noexcept {
-        const auto requestedShape = requestedWaveformShape.load(std::memory_order_relaxed);
-        lfo.switchWaveformShapeImmediately(requestedShape);
-        appliedWaveformShape = requestedShape;
+        lfo.switchWaveformShapeImmediately(requestedWaveformShape);
+        appliedWaveformShape = requestedWaveformShape;
 
-        const auto requestedRate = requestedRateHz.load(std::memory_order_relaxed);
-        lfo.setModulationRateImmediately(requestedRate);
-        appliedRateHz = requestedRate;
-
-        const auto requestedDepth = requestedModulationDepth.load(std::memory_order_relaxed);
-        modulationDepth.setCurrentAndTargetValue(requestedDepth);
-        appliedModulationDepth = requestedDepth;
+        lfo.snapModulationRateToTarget();
+        modulationDepth.setCurrentAndTargetValue(modulationDepth.getTargetValue());
     }
 
     // Overload for ProcessorChain.process
@@ -65,7 +59,7 @@ class Tremolo {
     }
 
     void process(const juce::dsp::AudioBlock<float>& block) noexcept {
-        applyRequests();
+        applyWaveformRequest();
 
         for (const auto sampleIndex : std::views::iota(0, static_cast<int>(block.getNumSamples()))) {
             const auto lfoValue             = lfo.getNextValue();
@@ -85,24 +79,10 @@ class Tremolo {
     // Private Methods
     // ========
 
-    void applyRequests() noexcept {
-        // TODO: comment rationale for `memory_order_relaxed`
-        if (const auto requestedShape = requestedWaveformShape.load(std::memory_order_relaxed);
-            requestedShape != appliedWaveformShape) {
-            lfo.switchWaveformShape(requestedShape);
-            appliedWaveformShape = requestedShape;
-        }
-
-        if (const auto requestedRate = requestedRateHz.load(std::memory_order_relaxed);
-            !juce::approximatelyEqual(requestedRate, appliedRateHz)) {
-            lfo.setModulationRate(requestedRate);
-            appliedRateHz = requestedRate;
-        }
-
-        if (const auto requestedDepth = requestedModulationDepth.load(std::memory_order_relaxed);
-            !juce::approximatelyEqual(requestedDepth, appliedModulationDepth)) {
-            modulationDepth.setTargetValue(requestedDepth);
-            appliedModulationDepth = requestedDepth;
+    void applyWaveformRequest() noexcept {
+        if (requestedWaveformShape != appliedWaveformShape) {
+            lfo.switchWaveformShape(requestedWaveformShape);
+            appliedWaveformShape = requestedWaveformShape;
         }
     }
 
@@ -118,11 +98,7 @@ class Tremolo {
     // ========
     Lfo lfo;
     juce::SmoothedValue<float> modulationDepth {defaultModulationDepth};
-    std::atomic<float> requestedModulationDepth {defaultModulationDepth};
-    float appliedModulationDepth = defaultModulationDepth;
-    std::atomic<float> requestedRateHz {defaultRateHz};
-    float appliedRateHz = defaultRateHz;
-    std::atomic<LfoWaveformShape> requestedWaveformShape {defaultWaveformShape};
-    LfoWaveformShape appliedWaveformShape = defaultWaveformShape;
+    LfoWaveformShape requestedWaveformShape = defaultWaveformShape;
+    LfoWaveformShape appliedWaveformShape   = defaultWaveformShape;
 };
 }  // namespace tremolo

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include "tremolo_plugin/include/Tremolo/BypassTransitionSmoother.h"
 #include "tremolo_plugin/include/Tremolo/Gain.h"
 #include "tremolo_plugin/include/Tremolo/Parameters.h"
@@ -50,10 +51,13 @@ class PluginProcessor: public juce::AudioProcessor {
     }
 
   private:
+    void applyForcedStateFromParameters() noexcept;
+
     Parameters parameters {*this};
 
     juce::dsp::ProcessorChain<Gain, Tremolo, Gain> processorChain;
     BypassTransitionSmoother bypassTransitionSmoother;
+    std::atomic<bool> stateRestorePending {false};
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginProcessor)
 };

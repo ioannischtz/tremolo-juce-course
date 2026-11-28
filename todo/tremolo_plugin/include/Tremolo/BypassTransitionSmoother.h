@@ -53,16 +53,15 @@ namespace tremolo {
  * // no more processing necessary
  * @endcode
  *
- * Remember to call prepare() in prepareToPlay(),
- * setBypassForced() in setStateInformation(), and reset() in
- * releaseResources().
+ * Remember to call prepare() in prepareToPlay(), setBypassForced() when applying
+ * restored state, and reset() in releaseResources().
  */
 class BypassTransitionSmoother {
-  static constexpr Crossfade::Side wet = Crossfade::Side::A;
-  static constexpr Crossfade::Side dry = Crossfade::Side::B;
+    static constexpr auto wet = Crossfade::Side::A;
+    static constexpr auto dry = Crossfade::Side::B;
 
   public:
-    explicit BypassTransitionSmoother(double crossfadeLengthSecondsValue = 0.01)
+    explicit BypassTransitionSmoother(const double crossfadeLengthSecondsValue = 0.01)
         : crossfade {crossfadeLengthSecondsValue} {
         jassert(0.0 < crossfadeLengthSecondsValue);
     }
@@ -97,10 +96,10 @@ class BypassTransitionSmoother {
         jassert(wetBuffer.getNumSamples() <= dryBuffer.getNumSamples());
         jassert(wetBuffer.getNumChannels() <= dryBuffer.getNumChannels());
 
-        for (const auto sampleIndex: std::views::iota(0, wetBuffer.getNumSamples())) {
-            const auto crossFadeMix= crossfade.getNextMix();
-            const auto wetGain           = crossFadeMix.get(wet);
-            const auto dryGain           = crossFadeMix.get(dry);
+        for (const auto sampleIndex : std::views::iota(0, wetBuffer.getNumSamples())) {
+            const auto crossFadeMix = crossfade.getNextMix();
+            const auto wetGain      = crossFadeMix.get(wet);
+            const auto dryGain      = crossFadeMix.get(dry);
 
             for (const auto channel : std::views::iota(0, wetBuffer.getNumChannels())) {
                 const auto wetSample   = wetBuffer.getSample(channel, sampleIndex);
