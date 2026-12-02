@@ -17,10 +17,11 @@ class LfoVisualizer: public juce::Component {
         const auto endX       = getWidth() + 10;
 
         //sine.startNewSubPath(0.0f, halfHeight + (amplitude * std::sin(0.0f)));
-        sine.startNewSubPath(startX, scaledSine(startX));
+        sine.startNewSubPath(static_cast<float>(startX), scaledSine(startX));
 
         for (const auto x : std::views::iota(startX, endX)) {
-            sine.lineTo(x, scaledSine(x));
+            const auto xPosition = static_cast<float>(x);
+            sine.lineTo(xPosition, scaledSine(xPosition));
         }
 
         g.setColour(juce::Colours::orange);
