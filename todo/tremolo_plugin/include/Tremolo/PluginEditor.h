@@ -9,7 +9,9 @@ class PluginEditor: public juce::AudioProcessorEditor {
 
   private:
     juce::ImageComponent background;
-    juce::ImageComponent logo;
+    juce::ImageComponent logoL;
+    juce::ImageComponent logoC;
+    juce::ImageComponent logoR;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)
 };
