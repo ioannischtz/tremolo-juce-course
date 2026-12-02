@@ -26,5 +26,6 @@ void PluginEditor::resized() {
     logo.setBounds({marginPx, marginPx, logoW, logoH});
 
     lfoVisualizer.setBounds({18, 149, 504, 92});
+    lfoVisualizer.resized();
 }
 }  // namespace tremolo

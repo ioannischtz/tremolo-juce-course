@@ -4,11 +4,15 @@ namespace tremolo {
 class LfoVisualizer: public juce::Component {
   public:
     void paint(juce::Graphics& g) override {
-        juce::Path sine;
+        g.setColour(juce::Colours::orange);
+        g.strokePath(sine, juce::PathStrokeType {strokeThickness});
+    }
 
-        constexpr auto strokeThickness = 4.0f;
-        const auto halfHeight          = static_cast<float>(getHeight()) / 2;
-        const auto amplitude           = halfHeight - (strokeThickness / 2);
+    void resized() override {
+        sine.clear();
+
+        const auto halfHeight = static_cast<float>(getHeight()) / 2;
+        const auto amplitude  = halfHeight - (strokeThickness / 2);
 
         const auto scaledSine = [&](const float x) { return halfHeight + (amplitude * std::sin(0.1f * x)); };
 
@@ -23,9 +27,10 @@ class LfoVisualizer: public juce::Component {
             const auto xPosition = static_cast<float>(x);
             sine.lineTo(xPosition, scaledSine(xPosition));
         }
-
-        g.setColour(juce::Colours::orange);
-        g.strokePath(sine, juce::PathStrokeType {strokeThickness});
     }
+
+  private:
+    static constexpr auto strokeThickness = 4.0f;
+    juce::Path sine;
 };
 }  // namespace tremolo
