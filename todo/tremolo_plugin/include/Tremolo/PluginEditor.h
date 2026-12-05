@@ -1,5 +1,9 @@
 #pragma once
 
+#include "juce_audio_processors/juce_audio_processors.h"
+#include "juce_audio_processors_headless/juce_audio_processors_headless.h"
+#include "juce_gui_basics/juce_gui_basics.h"
+
 namespace tremolo {
 class PluginEditor: public juce::AudioProcessorEditor {
   public:
@@ -11,7 +15,17 @@ class PluginEditor: public juce::AudioProcessorEditor {
     juce::ImageComponent background;
     juce::ImageComponent logo;
 
+    juce::Slider inputGainSlider;
+    juce::SliderParameterAttachment inputGainAttachment;
+
     juce::Slider rateSlider;
+    juce::SliderParameterAttachment rateAttachment;
+
+    juce::Slider depthSlider;
+    juce::SliderParameterAttachment depthAttachment;
+
+    juce::Slider outputGainSlider;
+    juce::SliderParameterAttachment outputGainAttachment;
 
     LfoVisualizer lfoVisualizer;
 
