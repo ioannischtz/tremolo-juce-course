@@ -5,7 +5,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
       outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
-      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton}
+      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton.getToggleButton()}
 
 {
     background.setImage(juce::ImageCache::getFromMemory(assets::Background_png, assets::Background_pngSize));
@@ -39,6 +39,13 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     addAndMakeVisible(depthSlider);
     addAndMakeVisible(outputGainSlider);
 
+    const auto syncBypassLabel = [this]() {
+        const auto isBypassed = bypassButton.getToggleButton().getToggleState();
+        bypassButton.setLabelText(isBypassed ? "BYPASSED" : "OFF");
+    };
+
+    bypassButton.getToggleButton().onStateChange = syncBypassLabel;
+    syncBypassLabel();  // sync label with the restored parameter state
     addAndMakeVisible(bypassButton);
 
     addAndMakeVisible(lfoVisualizer);
@@ -66,9 +73,6 @@ void PluginEditor::resized() {
     const auto smallSliderHeight = 2 * (sliderHeight / 3);
 
     const auto sliderPositionY = marginPx + logoH;
-
-    const auto bypassButtonWidth  = smallSliderWidth / 2;
-    const auto bypassButtonHeight = smallSliderHeight / 2;
 
     inputGainSlider.setBounds({
         marginPx,
@@ -98,12 +102,10 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    bypassButton.setBounds({
-        bounds.getWidth() - bypassButtonWidth - marginPx,
-        marginPx,
-        bypassButtonWidth,
-        bypassButtonHeight,
-    });
+    const auto bypassButtonHeight = smallSliderHeight / 2;
+    bypassButton.setSize(0, bypassButtonHeight);
+    bypassButton.changeWidthToFitText("BYPASSED");  // size for the widest label
+    bypassButton.setTopRightPosition(bounds.getWidth() - marginPx, marginPx);
 
     lfoVisualizer.setBounds({18, 149, 504, 92});
 }
