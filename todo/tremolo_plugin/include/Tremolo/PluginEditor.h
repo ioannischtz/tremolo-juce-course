@@ -27,6 +27,9 @@ class PluginEditor: public juce::AudioProcessorEditor {
     juce::Slider outputGainSlider;
     juce::SliderParameterAttachment outputGainAttachment;
 
+    juce::ToggleButton bypassButton;
+    juce::ButtonParameterAttachment bypassAttachment;
+
     LfoVisualizer lfoVisualizer;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)

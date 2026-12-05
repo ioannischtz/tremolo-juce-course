@@ -4,7 +4,8 @@ PluginEditor::PluginEditor(PluginProcessor& p)
       inputGainAttachment {p.getParameterRefs().inputGainDB, inputGainSlider},
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
-      outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider}
+      outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
+      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton}
 
 {
     background.setImage(juce::ImageCache::getFromMemory(assets::Background_png, assets::Background_pngSize));
@@ -38,6 +39,8 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     addAndMakeVisible(depthSlider);
     addAndMakeVisible(outputGainSlider);
 
+    addAndMakeVisible(bypassButton);
+
     addAndMakeVisible(lfoVisualizer);
 
     // Make sure that before the constructor has finished, you've set the
@@ -63,6 +66,9 @@ void PluginEditor::resized() {
     const auto smallSliderHeight = 2 * (sliderHeight / 3);
 
     const auto sliderPositionY = marginPx + logoH;
+
+    const auto bypassButtonWidth  = smallSliderWidth / 2;
+    const auto bypassButtonHeight = smallSliderHeight / 2;
 
     inputGainSlider.setBounds({
         marginPx,
@@ -90,6 +96,13 @@ void PluginEditor::resized() {
         sliderPositionY,
         smallSliderWidth,
         smallSliderHeight,
+    });
+
+    bypassButton.setBounds({
+        bounds.getWidth() - bypassButtonWidth - marginPx,
+        marginPx,
+        bypassButtonWidth,
+        bypassButtonHeight,
     });
 
     lfoVisualizer.setBounds({18, 149, 504, 92});
