@@ -85,11 +85,11 @@ class LabelFor final: public juce::Label {
     // Methods
     // ========
     int labelHeightPx() {
-        auto& lf          = getLookAndFeel();
-        const auto font   = lf.getLabelFont(*this);
-        const auto border = lf.getLabelBorderSize(*this);
+        auto& lf               = getLookAndFeel();
+        const auto labelFont   = lf.getLabelFont(*this);
+        const auto labelBorder = lf.getLabelBorderSize(*this);
 
-        return border.getTopAndBottom() + juce::roundToInt(font.getHeight() + 0.5f);
+        return labelBorder.getTopAndBottom() + juce::roundToInt(labelFont.getHeight() + 0.5f);
     }
 
     void updateBounds() {
