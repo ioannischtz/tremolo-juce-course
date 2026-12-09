@@ -23,15 +23,19 @@ class PluginEditor: public juce::AudioProcessorEditor {
 
     juce::Slider inputGainSlider;
     juce::SliderParameterAttachment inputGainAttachment;
+    LabelFor inputGainLabel;
 
     juce::Slider rateSlider;
     juce::SliderParameterAttachment rateAttachment;
+    LabelFor rateLabel;
 
     juce::Slider depthSlider;
     juce::SliderParameterAttachment depthAttachment;
+    LabelFor depthLabel;
 
     juce::Slider outputGainSlider;
     juce::SliderParameterAttachment outputGainAttachment;
+    LabelFor outputGainLabel;
 
     LabeledToggleRow bypassButton {"BYPASSED"};
     juce::ButtonParameterAttachment bypassAttachment;

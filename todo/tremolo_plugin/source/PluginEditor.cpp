@@ -1,12 +1,18 @@
 #include "tremolo_plugin/include/Tremolo/PluginEditor.h"
 
+#include "tremolo_plugin/include/Tremolo/LabelFor.h"
+
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
     : AudioProcessorEditor(&p),
       inputGainAttachment {p.getParameterRefs().inputGainDB, inputGainSlider},
+      inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::center, .widthPx = 48}},
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
+      rateLabel {rateSlider, "RATE", {.placement = LabelFor::Placement::center, .widthPx = 72}},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
+      depthLabel {depthSlider, "DEPTH", {.placement = LabelFor::Placement::center, .widthPx = 72}},
       outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
+      outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::center, .widthPx = 64}},
       bypassAttachment {p.getParameterRefs().isBypassed, bypassButton.getToggleButton()}
 
 {
