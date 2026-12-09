@@ -13,6 +13,11 @@ class PluginEditor: public juce::AudioProcessorEditor {
     void resized() override;
 
   private:
+    static constexpr auto bgFullWidthPx        = 2160;
+    static constexpr auto bgFullHeightPx       = 1080;
+    static constexpr auto bgScaleFactor        = 3;
+    static constexpr auto bgLfoBoxFullHeightPx = 368;
+
     juce::ImageComponent background;
     juce::ImageComponent logo;
 

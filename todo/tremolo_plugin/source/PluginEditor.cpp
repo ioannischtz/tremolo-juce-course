@@ -1,3 +1,5 @@
+#include "tremolo_plugin/include/Tremolo/PluginEditor.h"
+
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
     : AudioProcessorEditor(&p),
@@ -52,7 +54,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
 
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setSize(540, 270);
+    setSize(bgFullWidthPx / bgScaleFactor, bgFullHeightPx / bgScaleFactor);
 }
 
 void PluginEditor::resized() {
@@ -60,7 +62,7 @@ void PluginEditor::resized() {
 
     background.setBounds(bounds);
 
-    constexpr auto marginPx = 16;
+    constexpr auto marginPx = 18;
     constexpr auto logoW    = 105;
     constexpr auto logoH    = 24;
 
@@ -72,7 +74,7 @@ void PluginEditor::resized() {
     const auto smallSliderWidth  = 2 * (sliderWidth / 3);
     const auto smallSliderHeight = 2 * (sliderHeight / 3);
 
-    const auto sliderPositionY = marginPx + logoH;
+    constexpr auto sliderPositionY = marginPx + logoH;
 
     inputGainSlider.setBounds({
         marginPx,
@@ -107,6 +109,14 @@ void PluginEditor::resized() {
     bypassButton.changeWidthToFitText("BYPASSED");  // size for the widest label
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx, marginPx);
 
-    lfoVisualizer.setBounds({18, 149, 504, 92});
+    constexpr auto lfoBoxHeight         = bgLfoBoxFullHeightPx / bgScaleFactor;
+    constexpr auto lfoBoxOutlineWidthPx = 6;
+
+    lfoVisualizer.setBounds({
+        marginPx + lfoBoxOutlineWidthPx,
+        bounds.getBottom() - lfoBoxHeight - (2 * marginPx),
+        (bgFullWidthPx / bgScaleFactor) - (2 * marginPx) - (2 * lfoBoxOutlineWidthPx),
+        lfoBoxHeight,
+    });
 }
 }  // namespace tremolo
