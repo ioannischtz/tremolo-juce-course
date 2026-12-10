@@ -1,4 +1,8 @@
 #pragma once
+
+#include <cstdint>
+#include <optional>
+
 #include "juce_gui_basics/juce_gui_basics.h"
 
 namespace tremolo {
@@ -13,59 +17,31 @@ class LabelFor final: public juce::Label {
     };
 
     struct Spec {
-        Placement placement;
-        int widthPx;
-        int gapPx = 4;
+        Placement placement         = Placement::top;
+        std::optional<int> widthPx  = std::nullopt;  // nullopt: fit text; otherwise > 0
+        std::optional<int> heightPx = std::nullopt;  // nullopt: fit font; otherwise > 0
+        int gapPx                   = 4;             // ignored for Placement::center
     };
+
+    LabelFor(juce::Component& target, const juce::String& textArg)
+        : LabelFor {target, textArg, Spec {}} {}
 
     LabelFor(juce::Component& target, const juce::String& textArg, const Spec specArg)
         : juce::Label({}, textArg),
-          spec(specArg) {
+          placement(specArg.placement),
+          fixedWidthPx(specArg.widthPx),
+          fixedHeightPx(specArg.heightPx),
+          gapPx(specArg.gapPx) {
+        jassert(!fixedWidthPx.has_value() || *fixedWidthPx > 0);
+        jassert(!fixedHeightPx.has_value() || *fixedHeightPx > 0);
+
         setInterceptsMouseClicks(false, false);
-        juce::Label::attachToComponent(&target, specArg.placement == Placement::left);
+        juce::Label::attachToComponent(&target, placement == Placement::left);
     }
 
     // ========
     // Public Methods
     // ========
-    static juce::Rectangle<int>
-    boundsFor(const juce::Rectangle<int> targetBounds, const Spec spec, int labelHeightPx) noexcept {
-        switch (spec.placement) {
-        case Placement::left:
-            return {
-                targetBounds.getX() - spec.gapPx - spec.widthPx,
-                targetBounds.getCentreY() - (labelHeightPx / 2),
-                spec.widthPx,
-                labelHeightPx,
-            };
-        case Placement::right:
-            return {
-                targetBounds.getRight() + spec.gapPx,
-                targetBounds.getCentreY() - (labelHeightPx / 2),
-                spec.widthPx,
-                labelHeightPx,
-            };
-        case Placement::top:
-            return {
-                targetBounds.getCentreX() - (spec.widthPx / 2),
-                targetBounds.getY() - spec.gapPx - labelHeightPx,
-                spec.widthPx,
-                labelHeightPx,
-            };
-        case Placement::bottom:
-            return {
-                targetBounds.getCentreX() - (spec.widthPx / 2),
-                targetBounds.getBottom() + spec.gapPx,
-                spec.widthPx,
-                labelHeightPx,
-            };
-        case Placement::center: {
-            return targetBounds;
-        }
-        }
-        return targetBounds;
-    }
-
     void setFont(const juce::Font& newFont) {
         juce::Label::setFont(newFont);
         updateBounds();
@@ -84,7 +60,58 @@ class LabelFor final: public juce::Label {
     // ========
     // Methods
     // ========
-    int labelHeightPx() {
+    [[nodiscard]] juce::Rectangle<int> boundsForTarget(const juce::Rectangle<int> targetBounds) {
+        if (placement == Placement::center) {
+            return targetBounds;
+        }
+
+        const auto labelWidth  = fixedWidthPx.has_value() ? *fixedWidthPx : calculateFittedWidthPx();
+        const auto labelHeight = fixedHeightPx.has_value() ? *fixedHeightPx : calculateFittedHeightPx();
+
+        switch (placement) {
+        case Placement::left:
+            return {
+                targetBounds.getX() - gapPx - labelWidth,
+                targetBounds.getCentreY() - (labelHeight / 2),
+                labelWidth,
+                labelHeight,
+            };
+        case Placement::right:
+            return {
+                targetBounds.getRight() + gapPx,
+                targetBounds.getCentreY() - (labelHeight / 2),
+                labelWidth,
+                labelHeight,
+            };
+        case Placement::top:
+            return {
+                targetBounds.getCentreX() - (labelWidth / 2),
+                targetBounds.getY() - gapPx - labelHeight,
+                labelWidth,
+                labelHeight,
+            };
+        case Placement::bottom:
+            return {
+                targetBounds.getCentreX() - (labelWidth / 2),
+                targetBounds.getBottom() + gapPx,
+                labelWidth,
+                labelHeight,
+            };
+        case Placement::center:
+            return targetBounds;
+        }
+        return targetBounds;
+    }
+
+    int calculateFittedWidthPx() {
+        auto& lf               = getLookAndFeel();
+        const auto labelFont   = lf.getLabelFont(*this);
+        const auto labelBorder = lf.getLabelBorderSize(*this);
+
+        return juce::GlyphArrangement::getStringWidthInt(labelFont, getText()) + labelBorder.getLeftAndRight();
+    }
+
+    int calculateFittedHeightPx() {
         auto& lf               = getLookAndFeel();
         const auto labelFont   = lf.getLabelFont(*this);
         const auto labelBorder = lf.getLabelBorderSize(*this);
@@ -94,7 +121,7 @@ class LabelFor final: public juce::Label {
 
     void updateBounds() {
         if (const auto* target = getAttachedComponent()) {
-            setBounds(boundsFor(target->getBounds(), spec, labelHeightPx()));
+            setBounds(boundsForTarget(target->getBounds()));
         }
     }
 
@@ -102,7 +129,7 @@ class LabelFor final: public juce::Label {
     // seems fishy
     // Perhaps should refactor to composition instead of inheritance?
     void componentMovedOrResized(Component& /*component*/, bool /*wasMoved*/, bool /*wasResized*/) override {
-        if (spec.placement == Placement::center) {
+        if (placement == Placement::center) {
             setJustificationType(juce::Justification::centred);
         }
         updateBounds();
@@ -116,6 +143,9 @@ class LabelFor final: public juce::Label {
     // ========
     // State
     // ========
-    Spec spec;
+    Placement placement;
+    std::optional<int> fixedWidthPx;
+    std::optional<int> fixedHeightPx;
+    int gapPx;
 };
 }  // namespace tremolo

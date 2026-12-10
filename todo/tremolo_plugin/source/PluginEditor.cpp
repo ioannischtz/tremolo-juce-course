@@ -8,9 +8,9 @@ PluginEditor::PluginEditor(PluginProcessor& p)
       inputGainAttachment {p.getParameterRefs().inputGainDB, inputGainSlider},
       inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::right, .widthPx = 24, .gapPx = 0}},
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
-      rateLabel {rateSlider, "RATE", {.placement = LabelFor::Placement::center, .widthPx = 72}},
+      rateLabel {rateSlider, "RATE", {.placement = LabelFor::Placement::center}},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
-      depthLabel {depthSlider, "DEPTH", {.placement = LabelFor::Placement::center, .widthPx = 72}},
+      depthLabel {depthSlider, "DEPTH", {.placement = LabelFor::Placement::center}},
       outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
       outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::left, .widthPx = 32, .gapPx = 0}},
       bypassAttachment {p.getParameterRefs().isBypassed, bypassButton}
