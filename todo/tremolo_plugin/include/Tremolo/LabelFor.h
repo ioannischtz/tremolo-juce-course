@@ -5,6 +5,8 @@
 
 #include "juce_gui_basics/juce_gui_basics.h"
 
+#include "CustomLookAndFeel.h"
+
 namespace tremolo {
 class LabelFor final: public juce::Label {
   public:
