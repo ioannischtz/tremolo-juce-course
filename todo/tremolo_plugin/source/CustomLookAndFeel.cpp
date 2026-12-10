@@ -2,7 +2,7 @@ namespace tremolo {
 void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
                                          juce::ToggleButton& button,
                                          const bool shouldDrawButtonAsHighlighted,
-                                         bool shouldDrawButtonAsDown) {
+                                         bool /* shouldDrawButtonAsDown */) {
     const auto bounds   = button.getLocalBounds().reduced(2);
     const auto bgBounds = button.getLocalBounds();
 
