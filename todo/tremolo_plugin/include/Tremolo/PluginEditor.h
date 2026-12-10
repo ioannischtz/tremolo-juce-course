@@ -22,6 +22,10 @@ class PluginEditor: public juce::AudioProcessorEditor {
     juce::ImageComponent background;
     juce::ImageComponent logo;
 
+    juce::ComboBox waveformComboBox;
+    juce::ComboBoxParameterAttachment waveformAttachment;
+    LabelFor waveformLabel;
+
     juce::Slider inputGainSlider;
     juce::SliderParameterAttachment inputGainAttachment;
     LabelFor inputGainLabel;
@@ -40,6 +44,7 @@ class PluginEditor: public juce::AudioProcessorEditor {
 
     juce::ToggleButton bypassButton {"Bypassed"};
     juce::ButtonParameterAttachment bypassAttachment;
+    LabelFor bypassLabel;
 
     LfoVisualizer lfoVisualizer;
 

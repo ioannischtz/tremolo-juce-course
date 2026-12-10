@@ -85,14 +85,14 @@ class LabelFor final: public juce::Label {
             };
         case Placement::top:
             return {
-                targetBounds.getCentreX() - (labelWidth / 2),
+                targetBounds.getX(),
                 targetBounds.getY() - gapPx - labelHeight,
                 labelWidth,
                 labelHeight,
             };
         case Placement::bottom:
             return {
-                targetBounds.getCentreX() - (labelWidth / 2),
+                targetBounds.getX(),
                 targetBounds.getBottom() + gapPx,
                 labelWidth,
                 labelHeight,

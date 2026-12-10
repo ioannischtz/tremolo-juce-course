@@ -5,20 +5,26 @@
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
     : AudioProcessorEditor(&p),
+      waveformAttachment {p.getParameterRefs().waveformShape, waveformComboBox},
+      waveformLabel {waveformComboBox, "WAVEFORM"},
       inputGainAttachment {p.getParameterRefs().inputGainDB, inputGainSlider},
-      inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::right, .widthPx = 24, .gapPx = 0}},
+      inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::left, .gapPx = 0}},
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
       rateLabel {rateSlider, "RATE", {.placement = LabelFor::Placement::center}},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
       depthLabel {depthSlider, "DEPTH", {.placement = LabelFor::Placement::center}},
       outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
-      outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::left, .widthPx = 32, .gapPx = 0}},
-      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton}
+      outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::right, .gapPx = 0}},
+      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton},
+      bypassLabel {bypassButton, "BYPASS"}
 
 {
     background.setImage(juce::ImageCache::getFromMemory(assets::Background_png, assets::Background_pngSize));
 
     logo.setImage(juce::ImageCache::getFromMemory(assets::Logo_png, assets::Logo_pngSize));
+
+    waveformComboBox.addItemList(p.getParameterRefs().waveformShape.choices, 1);
+    waveformAttachment.sendInitialUpdate();
 
     inputGainSlider.setSliderStyle(juce::Slider::Rotary);
     inputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
@@ -43,6 +49,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     addAndMakeVisible(logo);
 
     addAndMakeVisible(inputGainSlider);
+    addAndMakeVisible(waveformComboBox);
     addAndMakeVisible(rateSlider);
     addAndMakeVisible(depthSlider);
     addAndMakeVisible(outputGainSlider);
@@ -87,13 +94,19 @@ void PluginEditor::resized() {
     const auto smallSliderHeight = (sliderHeight / 3);
 
     constexpr auto sliderPositionY = marginPx + logoH;
+    const auto sliderCenterY       = sliderPositionY + (sliderHeight / 2);
 
     inputGainSlider.setBounds({
-        marginPx,
-        sliderPositionY,
+        bounds.getCentreX() - sliderWidth - smallSliderWidth - marginPx,
+        sliderCenterY - (smallSliderHeight / 2),
         smallSliderWidth,
         smallSliderHeight,
     });
+
+    constexpr auto waveformComboBoxH = logoH;
+    constexpr auto waveformComboBoxW = logoW;
+    waveformComboBox.setSize(waveformComboBoxW, waveformComboBoxH);
+    waveformComboBox.setTopLeftPosition(bounds.getX() + marginPx, sliderCenterY - (waveformComboBoxH / 2));
 
     rateSlider.setBounds({
         bounds.getCentreX() - sliderWidth - marginPx,
@@ -110,8 +123,8 @@ void PluginEditor::resized() {
     });
 
     outputGainSlider.setBounds({
-        bounds.getWidth() - smallSliderWidth - marginPx,
-        sliderPositionY,
+        bounds.getCentreX() + sliderWidth + marginPx,
+        sliderCenterY - (smallSliderHeight / 2),
         smallSliderWidth,
         smallSliderHeight,
     });
