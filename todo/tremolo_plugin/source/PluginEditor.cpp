@@ -6,14 +6,14 @@ namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
     : AudioProcessorEditor(&p),
       inputGainAttachment {p.getParameterRefs().inputGainDB, inputGainSlider},
-      inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::center, .widthPx = 48}},
+      inputGainLabel {inputGainSlider, "IN", {.placement = LabelFor::Placement::right, .widthPx = 24, .gapPx = 0}},
       rateAttachment {p.getParameterRefs().rateHz, rateSlider},
       rateLabel {rateSlider, "RATE", {.placement = LabelFor::Placement::center, .widthPx = 72}},
       depthAttachment {p.getParameterRefs().modulationDepth, depthSlider},
       depthLabel {depthSlider, "DEPTH", {.placement = LabelFor::Placement::center, .widthPx = 72}},
       outputGainAttachment {p.getParameterRefs().outputGainDB, outputGainSlider},
-      outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::center, .widthPx = 64}},
-      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton.getToggleButton()}
+      outputGainLabel {outputGainSlider, "OUT", {.placement = LabelFor::Placement::left, .widthPx = 32, .gapPx = 0}},
+      bypassAttachment {p.getParameterRefs().isBypassed, bypassButton}
 
 {
     background.setImage(juce::ImageCache::getFromMemory(assets::Background_png, assets::Background_pngSize));
@@ -48,19 +48,25 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     addAndMakeVisible(outputGainSlider);
 
     const auto syncBypassLabel = [this]() {
-        const auto isBypassed = bypassButton.getToggleButton().getToggleState();
-        bypassButton.setLabelText(isBypassed ? "BYPASSED" : "OFF");
+        const auto isBypassed = bypassButton.getToggleState();
+        bypassButton.setButtonText(isBypassed ? "Bypassed" : "Off");
     };
 
-    bypassButton.getToggleButton().onStateChange = syncBypassLabel;
+    bypassButton.onStateChange = syncBypassLabel;
     syncBypassLabel();  // sync label with the restored parameter state
     addAndMakeVisible(bypassButton);
 
     addAndMakeVisible(lfoVisualizer);
 
+    setLookAndFeel(&lookAndFeel);
+
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     setSize(bgFullWidthPx / bgScaleFactor, bgFullHeightPx / bgScaleFactor);
+}
+
+PluginEditor::~PluginEditor() {
+    setLookAndFeel(nullptr);
 }
 
 void PluginEditor::resized() {
@@ -77,8 +83,8 @@ void PluginEditor::resized() {
     const auto sliderWidth  = bounds.getWidth() / 6;
     const auto sliderHeight = bounds.getHeight() / 3;
 
-    const auto smallSliderWidth  = 2 * (sliderWidth / 3);
-    const auto smallSliderHeight = 2 * (sliderHeight / 3);
+    const auto smallSliderWidth  = (sliderWidth / 3);
+    const auto smallSliderHeight = (sliderHeight / 3);
 
     constexpr auto sliderPositionY = marginPx + logoH;
 
@@ -110,9 +116,9 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    const auto bypassButtonHeight = smallSliderHeight / 2;
-    bypassButton.setSize(0, bypassButtonHeight);
-    bypassButton.changeWidthToFitText("BYPASSED");  // size for the widest label
+    constexpr auto bypassButtonHeight = logoH;
+    constexpr auto bypassButtonWidth  = logoW;
+    bypassButton.setSize(bypassButtonWidth, bypassButtonHeight);
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx, marginPx);
 
     constexpr auto lfoBoxHeight         = bgLfoBoxFullHeightPx / bgScaleFactor;

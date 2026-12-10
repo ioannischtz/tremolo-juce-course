@@ -9,6 +9,7 @@ namespace tremolo {
 class PluginEditor: public juce::AudioProcessorEditor {
   public:
     explicit PluginEditor(PluginProcessor&);
+    ~PluginEditor() override;
 
     void resized() override;
 
@@ -37,10 +38,12 @@ class PluginEditor: public juce::AudioProcessorEditor {
     juce::SliderParameterAttachment outputGainAttachment;
     LabelFor outputGainLabel;
 
-    LabeledToggleRow bypassButton {"BYPASSED"};
+    juce::ToggleButton bypassButton {"Bypassed"};
     juce::ButtonParameterAttachment bypassAttachment;
 
     LfoVisualizer lfoVisualizer;
+
+    CustomLookAndFeel lookAndFeel;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginEditor)
 };
