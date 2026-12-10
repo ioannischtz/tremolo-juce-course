@@ -35,15 +35,19 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     rateSlider.setPopupDisplayEnabled(true, true, nullptr);
     rateSlider.setTextValueSuffix(" Hz");
+    rateLabel.setFont(CustomLookAndFeel::getInterBoldFont(14.0f));
 
     depthSlider.setSliderStyle(juce::Slider::Rotary);
     depthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     depthSlider.setPopupDisplayEnabled(true, true, nullptr);
+    depthLabel.setFont(CustomLookAndFeel::getInterBoldFont(14.0f));
 
     outputGainSlider.setSliderStyle(juce::Slider::Rotary);
     outputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     outputGainSlider.setPopupDisplayEnabled(true, true, nullptr);
     outputGainSlider.setTextValueSuffix(" dB");
+
+    bypassLabel.setFont(CustomLookAndFeel::getInterBoldFont(12.0f));
 
     addAndMakeVisible(background);
     addAndMakeVisible(logo);
@@ -103,7 +107,7 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    constexpr auto waveformComboBoxH = logoH;
+    constexpr auto waveformComboBoxH = logoH + 4;
     constexpr auto waveformComboBoxW = logoW;
     waveformComboBox.setSize(waveformComboBoxW, waveformComboBoxH);
     waveformComboBox.setTopLeftPosition(bounds.getX() + marginPx, sliderCenterY - (waveformComboBoxH / 2));
@@ -129,7 +133,7 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    constexpr auto bypassButtonHeight = logoH;
+    constexpr auto bypassButtonHeight = logoH + 4;
     constexpr auto bypassButtonWidth  = logoW;
     bypassButton.setSize(bypassButtonWidth, bypassButtonHeight);
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx,

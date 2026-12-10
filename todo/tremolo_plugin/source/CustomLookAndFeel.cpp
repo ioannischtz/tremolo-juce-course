@@ -29,6 +29,21 @@ void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
     }
     const auto opacity = shouldDrawButtonAsHighlighted ? 0.7f : 1.0f;
     g.setOpacity(opacity);
+    g.setFont(juce::Font {interBold()}.withPointHeight(12.0f));
     g.drawText(button.getButtonText(), bounds, juce::Justification::centred, false);
+}
+
+juce::FontOptions CustomLookAndFeel::interMedium() {
+    static const auto result =
+        juce::Typeface::createSystemTypefaceFor(assets::InterMedium_ttf, assets::InterMedium_ttfSize);
+
+    return juce::FontOptions {result};
+}
+
+juce::FontOptions CustomLookAndFeel::interBold() {
+    static const auto result =
+        juce::Typeface::createSystemTypefaceFor(assets::InterBold_ttf, assets::InterBold_ttfSize);
+
+    return juce::FontOptions {result};
 }
 }  // namespace tremolo

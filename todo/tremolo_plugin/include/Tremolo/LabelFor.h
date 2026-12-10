@@ -26,7 +26,7 @@ class LabelFor final: public juce::Label {
     LabelFor(juce::Component& target, const juce::String& textArg)
         : LabelFor {target, textArg, Spec {}} {}
 
-    LabelFor(juce::Component& target, const juce::String& textArg, const Spec specArg)
+    LabelFor(juce::Component& target, const juce::String& textArg, const Spec& specArg)
         : juce::Label({}, textArg),
           placement(specArg.placement),
           fixedWidthPx(specArg.widthPx),
@@ -37,6 +37,7 @@ class LabelFor final: public juce::Label {
 
         setInterceptsMouseClicks(false, false);
         juce::Label::attachToComponent(&target, placement == Placement::left);
+        setFont(CustomLookAndFeel::getInterMediumFont(12.0f));
     }
 
     // ========
