@@ -31,7 +31,7 @@ TEST_F(LabelForTest, DefaultsToTopWithGapAndFittedSize) {
 
     EXPECT_EQ(widthPx, label.getWidth());
     EXPECT_EQ(heightPx, label.getHeight());
-    EXPECT_EQ(targetBounds.getCentreX() - (widthPx / 2), label.getX());
+    EXPECT_EQ(targetBounds.getX(), label.getX());
     EXPECT_EQ(targetBounds.getY() - 4 - heightPx, label.getY());
 }
 
@@ -51,11 +51,11 @@ TEST_F(LabelForTest, UsesExplicitSizeAndGapForEveryPlacement) {
         },
         PlacementCase {
             LabelFor::Placement::top,
-            {targetBounds.getCentreX() - (widthPx / 2), targetBounds.getY() - gapPx - heightPx, widthPx, heightPx},
+            {targetBounds.getX(), targetBounds.getY() - gapPx - heightPx, widthPx, heightPx},
         },
         PlacementCase {
             LabelFor::Placement::bottom,
-            {targetBounds.getCentreX() - (widthPx / 2), targetBounds.getBottom() + gapPx, widthPx, heightPx},
+            {targetBounds.getX(), targetBounds.getBottom() + gapPx, widthPx, heightPx},
         },
         PlacementCase {
             LabelFor::Placement::center,
