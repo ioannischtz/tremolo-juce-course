@@ -1,3 +1,5 @@
+#include "tremolo_plugin/include/Tremolo/gui/Typography.h"
+
 namespace tremolo {
 void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
                                          juce::ToggleButton& button,
@@ -29,21 +31,7 @@ void CustomLookAndFeel::drawToggleButton(juce::Graphics& g,
     }
     const auto opacity = shouldDrawButtonAsHighlighted ? 0.7f : 1.0f;
     g.setOpacity(opacity);
-    g.setFont(juce::Font {interBold()}.withPointHeight(12.0f));
+    g.setFont(juce::Font {typography::control(typography::Size::medium, typography::Emphasis::strong)});
     g.drawText(button.getButtonText(), bounds, juce::Justification::centred, false);
-}
-
-juce::FontOptions CustomLookAndFeel::interMedium() {
-    static const auto result =
-        juce::Typeface::createSystemTypefaceFor(assets::InterMedium_ttf, assets::InterMedium_ttfSize);
-
-    return juce::FontOptions {result};
-}
-
-juce::FontOptions CustomLookAndFeel::interBold() {
-    static const auto result =
-        juce::Typeface::createSystemTypefaceFor(assets::InterBold_ttf, assets::InterBold_ttfSize);
-
-    return juce::FontOptions {result};
 }
 }  // namespace tremolo

@@ -1,6 +1,3 @@
-
-#include <cstdint>
-
 namespace tremolo {
 PluginProcessor::PluginProcessor()
     : AudioProcessor(BusesProperties()

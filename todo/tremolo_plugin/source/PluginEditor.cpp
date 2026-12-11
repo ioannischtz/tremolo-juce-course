@@ -1,6 +1,7 @@
 #include "tremolo_plugin/include/Tremolo/PluginEditor.h"
 
-#include "../include/Tremolo/gui/LabelFor.h"
+#include "tremolo_plugin/include/Tremolo/gui/LabelFor.h"
+#include "tremolo_plugin/include/Tremolo/gui/Typography.h"
 
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
@@ -35,19 +36,19 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     rateSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     rateSlider.setPopupDisplayEnabled(true, true, nullptr);
     rateSlider.setTextValueSuffix(" Hz");
-    rateLabel.setFont(CustomLookAndFeel::getInterBoldFont(14.0f));
+    rateLabel.setFontAndResize(typography::label(typography::Size::large, typography::Emphasis::strong));
 
     depthSlider.setSliderStyle(juce::Slider::Rotary);
     depthSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     depthSlider.setPopupDisplayEnabled(true, true, nullptr);
-    depthLabel.setFont(CustomLookAndFeel::getInterBoldFont(14.0f));
+    depthLabel.setFontAndResize(typography::label(typography::Size::large, typography::Emphasis::strong));
 
     outputGainSlider.setSliderStyle(juce::Slider::Rotary);
     outputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     outputGainSlider.setPopupDisplayEnabled(true, true, nullptr);
     outputGainSlider.setTextValueSuffix(" dB");
 
-    bypassLabel.setFont(CustomLookAndFeel::getInterBoldFont(12.0f));
+    bypassLabel.setFontAndResize(typography::label(typography::Size::medium, typography::Emphasis::strong));
 
     addAndMakeVisible(background);
     addAndMakeVisible(logo);

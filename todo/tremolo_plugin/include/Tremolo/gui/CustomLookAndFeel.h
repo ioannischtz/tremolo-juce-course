@@ -7,17 +7,5 @@ class CustomLookAndFeel: public juce::LookAndFeel_V4 {
                           juce::ToggleButton&,
                           bool shouldDrawButtonAsHighlighted,
                           bool shouldDrawButtonAsDown) override;
-
-    static juce::FontOptions getInterMediumFont(const float fontSize) {
-        return interMedium().withPointHeight(fontSize);
-    }
-
-    static juce::FontOptions getInterBoldFont(const float fontSize) {
-        return interBold().withPointHeight(fontSize);
-    }
-
-  private:
-    static juce::FontOptions interMedium();
-    static juce::FontOptions interBold();
 };
 }  // namespace tremolo

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../LfoWaveform.h"
+#include "tremolo_plugin/include/Tremolo/LfoWaveform.h"
 #include "juce_gui_basics/juce_gui_basics.h"
 #include <cmath>
 #include <ranges>

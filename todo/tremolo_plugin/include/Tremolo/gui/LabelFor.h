@@ -1,11 +1,10 @@
 #pragma once
 
-#include <cstdint>
 #include <optional>
 
 #include "juce_gui_basics/juce_gui_basics.h"
 
-#include "CustomLookAndFeel.h"
+#include "Typography.h"
 
 namespace tremolo {
 class LabelFor final: public juce::Label {
@@ -39,18 +38,18 @@ class LabelFor final: public juce::Label {
 
         setInterceptsMouseClicks(false, false);
         juce::Label::attachToComponent(&target, placement == Placement::left);
-        setFont(CustomLookAndFeel::getInterMediumFont(12.0f));
+        setFontAndResize(typography::label());
     }
 
     // ========
     // Public Methods
     // ========
-    void setFont(const juce::Font& newFont) {
-        juce::Label::setFont(newFont);
+    void setFontAndResize(const juce::FontOptions& options) {
+        juce::Label::setFont(juce::Font {options});
         updateBounds();
     }
 
-    void setBorderSize(juce::BorderSize<int> newBorderSize) {
+    void setBorderSizeAndResize(const juce::BorderSize<int> newBorderSize) {
         juce::Label::setBorderSize(newBorderSize);
         updateBounds();
     }
