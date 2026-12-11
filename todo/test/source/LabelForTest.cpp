@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include <tremolo_plugin/include/Tremolo/LabelFor.h>
+#include <tremolo_plugin/include/Tremolo/gui/LabelFor.h>
 
 #include <array>
 

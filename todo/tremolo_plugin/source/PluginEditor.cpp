@@ -1,6 +1,6 @@
 #include "tremolo_plugin/include/Tremolo/PluginEditor.h"
 
-#include "tremolo_plugin/include/Tremolo/LabelFor.h"
+#include "../include/Tremolo/gui/LabelFor.h"
 
 namespace tremolo {
 PluginEditor::PluginEditor(PluginProcessor& p)
