@@ -43,7 +43,7 @@ namespace detail {
 
 }  // namespace detail
 
-static void paint(juce::Graphics& g, const juce::ToggleButton& button, const bool shouldDrawButtonAsHighlighted) {
+inline void paint(juce::Graphics& g, const juce::ToggleButton& button, const bool shouldDrawButtonAsHighlighted) {
     const auto bounds       = button.getLocalBounds().toFloat();
     const auto insetBounds  = bounds;
     const auto buttonBounds = bounds.reduced(detail::buttonInsetWidth);
