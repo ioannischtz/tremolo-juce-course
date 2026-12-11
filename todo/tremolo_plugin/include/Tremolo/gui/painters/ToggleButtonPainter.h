@@ -1,23 +1,8 @@
 #pragma once
 
-namespace tremolo {
-class ToggleButtonPainter {
-  public:
-    static void paint(juce::Graphics& g, const juce::ToggleButton& button, const bool shouldDrawButtonAsHighlighted) {
-        const auto bounds       = button.getLocalBounds().toFloat();
-        const auto insetBounds  = bounds;
-        const auto buttonBounds = bounds.reduced(buttonInsetWidth);
+namespace tremolo::painters::toggle_button {
+namespace detail {
 
-        paintInsetButton(g, insetBounds);
-
-        button.getToggleState() ? paintActiveButton(g, buttonBounds) : paintPassiveButton(g, buttonBounds);
-
-        const auto opacity = shouldDrawButtonAsHighlighted ? 0.7f : 1.0f;
-        g.setOpacity(opacity);
-        g.drawText(button.getButtonText(), bounds, juce::Justification::centred, false);
-    }
-
-  private:
     static constexpr auto buttonInsetWidth = 2.0f;
 
     static void paintGradientButton(juce::Graphics& g,
@@ -55,5 +40,20 @@ class ToggleButtonPainter {
         g.setColour(textColor);
         g.setFont(font);
     }
-};
-}  // namespace tremolo
+
+}  // namespace detail
+
+static void paint(juce::Graphics& g, const juce::ToggleButton& button, const bool shouldDrawButtonAsHighlighted) {
+    const auto bounds       = button.getLocalBounds().toFloat();
+    const auto insetBounds  = bounds;
+    const auto buttonBounds = bounds.reduced(detail::buttonInsetWidth);
+
+    detail::paintInsetButton(g, insetBounds);
+
+    button.getToggleState() ? detail::paintActiveButton(g, buttonBounds) : detail::paintPassiveButton(g, buttonBounds);
+
+    const auto opacity = shouldDrawButtonAsHighlighted ? 0.7f : 1.0f;
+    g.setOpacity(opacity);
+    g.drawText(button.getButtonText(), bounds, juce::Justification::centred, false);
+}
+}  // namespace tremolo::painters::toggle_button
