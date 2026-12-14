@@ -92,11 +92,11 @@ void PluginEditor::resized() {
 
     logo.setBounds({marginPx, marginPx, logoW, logoH});
 
-    const auto sliderWidth  = bounds.getWidth() / 6;
-    const auto sliderHeight = bounds.getHeight() / 3;
+    const auto sliderWidth  = bounds.getWidth() / 8;
+    const auto sliderHeight = bounds.getHeight() / 4;
 
-    const auto smallSliderWidth  = (sliderWidth / 3);
-    const auto smallSliderHeight = (sliderHeight / 3);
+    const auto smallSliderWidth  = (sliderWidth / 2);
+    const auto smallSliderHeight = (sliderHeight / 2);
 
     constexpr auto sliderPositionY = marginPx + logoH;
     const auto sliderCenterY       = sliderPositionY + (sliderHeight / 2);
