@@ -8,6 +8,7 @@ inline const juce::Colour text {0xFFDDECFF};
 inline const juce::Colour textOnAccent {0xFF501A0B};
 inline const juce::Colour textMuted {0xFF6EA0C7};
 inline const juce::Colour knobCanal {0xFF2A3A3B};
+inline const juce::Colour knobStroke {0xFF0B1E3A};
 
 }  // namespace tremolo::style_tokens::colors
 
@@ -48,7 +49,7 @@ namespace tremolo::style_tokens::gradients {
                                                      bounds.getCentreX(),
                                                      bounds.getBottom() + 6.f,
                                                      true};
-    knobTopEdgeGradient.addColour(1.55, juce::Colour {0xFF8078F4});
+    knobTopEdgeGradient.addColour(0.55, juce::Colour {0xFF8078F4});
     return knobTopEdgeGradient;
 }
 
