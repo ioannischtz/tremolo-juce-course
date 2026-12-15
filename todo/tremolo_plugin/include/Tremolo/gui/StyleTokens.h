@@ -9,6 +9,7 @@ inline const juce::Colour textOnAccent {0xFF501A0B};
 inline const juce::Colour textMuted {0xFF6EA0C7};
 inline const juce::Colour knobCanal {0xFF2A3A3B};
 inline const juce::Colour knobStroke {0xFF0B1E3A};
+inline const juce::Colour menuBorder {0xFF0C0E16};
 
 }  // namespace tremolo::style_tokens::colors
 

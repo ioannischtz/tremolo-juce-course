@@ -17,6 +17,9 @@ class LabelFor final: public juce::Label {
         center,
     };
 
+    // TODO: std::optional to denote optional spec args feels like a code-smell
+    // We are essentially using "null as state". Obvious, common anti-pattern..
+    // Potential Refactor: Just offer overloads with all possible spec options
     struct Spec {
         Placement placement         = Placement::top;
         std::optional<int> widthPx  = std::nullopt;  // nullopt: fit text; otherwise > 0

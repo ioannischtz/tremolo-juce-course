@@ -38,6 +38,7 @@ END_JUCE_MODULE_DECLARATION
 #include "include/Tremolo/Parameters.h"
 #include "include/Tremolo/gui/StyleTokens.h"
 #include "include/Tremolo/gui/Typography.h"
+#include "include/Tremolo/gui/painters/ButtonPainter.h"
 #include "include/Tremolo/gui/painters/ToggleButtonPainter.h"
 #include "include/Tremolo/gui/painters/RotarySliderPainter.h"
 #include "include/Tremolo/gui/painters/ComboBoxPainter.h"

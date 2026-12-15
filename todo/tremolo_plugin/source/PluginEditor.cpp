@@ -26,6 +26,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
 
     waveformComboBox.addItemList(p.getParameterRefs().waveformShape.choices, 1);
     waveformAttachment.sendInitialUpdate();
+    waveformLabel.setColour(juce::Label::textColourId, style_tokens::colors::textMuted);
 
     inputGainSlider.setSliderStyle(juce::Slider::Rotary);
     inputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
@@ -49,6 +50,7 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     outputGainSlider.setTextValueSuffix(" dB");
 
     bypassLabel.setFontAndResize(typography::label(typography::Size::medium, typography::Emphasis::strong));
+    bypassLabel.setColour(juce::Label::textColourId, style_tokens::colors::textMuted);
 
     addAndMakeVisible(background);
     addAndMakeVisible(logo);
@@ -101,17 +103,17 @@ void PluginEditor::resized() {
     constexpr auto sliderPositionY = marginPx + logoH;
     const auto sliderCenterY       = sliderPositionY + (sliderHeight / 2);
 
+    constexpr auto waveformComboBoxH = logoH * 1.25f;
+    constexpr auto waveformComboBoxW = logoW * 1.25f;
+    waveformComboBox.setSize(waveformComboBoxW, waveformComboBoxH);
+    waveformComboBox.setTopLeftPosition(bounds.getX() + marginPx, sliderCenterY - (waveformComboBoxH / 2));
+
     inputGainSlider.setBounds({
         bounds.getCentreX() - sliderWidth - smallSliderWidth - marginPx,
         sliderCenterY - (smallSliderHeight / 2),
         smallSliderWidth,
         smallSliderHeight,
     });
-
-    constexpr auto waveformComboBoxH = logoH + 4;
-    constexpr auto waveformComboBoxW = logoW;
-    waveformComboBox.setSize(waveformComboBoxW, waveformComboBoxH);
-    waveformComboBox.setTopLeftPosition(bounds.getX() + marginPx, sliderCenterY - (waveformComboBoxH / 2));
 
     rateSlider.setBounds({
         bounds.getCentreX() - sliderWidth - marginPx,
@@ -134,11 +136,11 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    constexpr auto bypassButtonHeight = logoH + 4;
-    constexpr auto bypassButtonWidth  = logoW;
+    constexpr auto bypassButtonHeight = logoH * 1.25f;
+    constexpr auto bypassButtonWidth  = logoW * 1.25f;
     bypassButton.setSize(bypassButtonWidth, bypassButtonHeight);
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx,
-                                     sliderPositionY + (sliderHeight / 2) - (bypassButtonHeight / 2));
+                                     sliderPositionY + (sliderHeight / 2.0f) - (bypassButtonHeight / 2.0f));
 
     constexpr auto lfoBoxHeight         = bgLfoBoxFullHeightPx / bgScaleFactor;
     constexpr auto lfoBoxOutlineWidthPx = 6;
