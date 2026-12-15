@@ -9,7 +9,7 @@ namespace tremolo {
 class LfoVisualizer: public juce::Component {
   public:
     void paint(juce::Graphics& g) override {
-        g.setColour(juce::Colours::orange);
+        g.setColour(style_tokens::colors::accent);
         g.strokePath(waveformPath, juce::PathStrokeType {strokeThickness});
     }
 
