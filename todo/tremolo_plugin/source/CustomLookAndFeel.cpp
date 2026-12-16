@@ -61,17 +61,15 @@ juce::Font CustomLookAndFeel::getPopupMenuFont() {
 juce::PopupMenu::Options CustomLookAndFeel::getOptionsForComboBoxPopupMenu(juce::ComboBox& comboBox,
                                                                            juce::Label& label) {
     const auto bounds         = comboBox.getLocalBounds().toFloat();
-    const auto menuBounds     = painters::combo_box::detail::controlBounds(bounds);
+    const auto face           = painters::combo_box::detail::controlBounds(bounds);
     const auto screenPosition = comboBox.getScreenPosition().toFloat();
-    const auto menuScreen     = menuBounds.translated(screenPosition.x, screenPosition.y);
+    const auto faceScreen     = face.translated(screenPosition.x, screenPosition.y);
 
-    const auto itemHeight = juce::roundToInt(menuBounds.getHeight());
-    const auto itemWidth  = juce::roundToInt(menuBounds.getWidth());
-
-    // Anchor to the bottom edge to prefer downward placement of the popup
-    const auto targetScreenArea = juce::Rectangle<int> {juce::roundToInt(menuScreen.getX()),
-                                                        juce::roundToInt(menuScreen.getBottom()),
-                                                        juce::roundToInt(menuScreen.getWidth()),
+    const auto itemHeight = juce::roundToInt(face.getHeight());
+    const auto itemWidth  = juce::roundToInt(face.getWidth());
+    const auto targetScreenArea = juce::Rectangle<int> {juce::roundToInt(faceScreen.getX()),
+                                                        juce::roundToInt(faceScreen.getBottom()),
+                                                        juce::roundToInt(faceScreen.getWidth()),
                                                         1};
 
     return LookAndFeel_V4::getOptionsForComboBoxPopupMenu(comboBox, label)
@@ -80,8 +78,62 @@ juce::PopupMenu::Options CustomLookAndFeel::getOptionsForComboBoxPopupMenu(juce:
         .withTargetScreenArea(targetScreenArea);
 }
 
+void CustomLookAndFeel::getIdealPopupMenuItemSizeWithOptions(
+    const juce::String& text,
+    const bool isSeparator,
+    const int standardMenuItemHeight,
+    int& idealWidth,
+    int& idealHeight,
+    const juce::PopupMenu::Options& options) {
+    LookAndFeel_V4::getIdealPopupMenuItemSize(text, isSeparator, standardMenuItemHeight, idealWidth, idealHeight);
+
+    // LookAndFeel_V4 adds 2 * itemHeight to the text width, which can make the popup
+    // wider than the ComboBox face even when a minimum width is set. Cap each column
+    // to the configured minimum width minus the popup borders.
+    if (const auto minimumWidth = options.getMinimumWidth(); !isSeparator && minimumWidth > 0) {
+        const auto border = getPopupMenuBorderSize();
+        idealWidth        = juce::jmin(idealWidth, juce::jmax(0, minimumWidth - (2 * border)));
+    }
+}
+
 void CustomLookAndFeel::drawPopupMenuBackground(juce::Graphics& g, int width, int height) {
     painters::combo_box::paintPopupBackground(g, width, height);
+}
+
+void CustomLookAndFeel::drawPopupMenuItem(juce::Graphics& g,
+                                          const juce::Rectangle<int>& area,
+                                          const bool isSeparator,
+                                          const bool isActive,
+                                          const bool isHighlighted,
+                                          const bool isTicked,
+                                          const bool hasSubMenu,
+                                          const juce::String& text,
+                                          const juce::String& shortcutKeyText,
+                                          const juce::Drawable* icon,
+                                          const juce::Colour* const textColourToUse) {
+    juce::ignoreUnused(isSeparator,
+                       isTicked,
+                       hasSubMenu,
+                       shortcutKeyText,
+                       icon,
+                       textColourToUse);
+
+    const auto bounds = area.toFloat();
+
+    if (isHighlighted && isActive) {
+        const auto inner = painters::combo_box::detail::controlBounds(bounds);
+        g.setColour(findColour(juce::PopupMenu::highlightedBackgroundColourId));
+        g.fillRect(inner);
+        g.setColour(findColour(juce::PopupMenu::highlightedTextColourId));
+    } else if (!isActive) {
+        g.setColour(findColour(juce::PopupMenu::textColourId).withAlpha(0.5f));
+    } else {
+        g.setColour(findColour(juce::PopupMenu::textColourId));
+    }
+
+    const auto textArea = painters::combo_box::detail::popupItemTextBounds(bounds);
+    g.setFont(getPopupMenuFont());
+    g.drawText(text, textArea.toNearestInt(), juce::Justification::centredLeft, true);
 }
 
 juce::Path CustomLookAndFeel::getTickShape(float) {

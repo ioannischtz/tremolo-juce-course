@@ -9,6 +9,8 @@ namespace detail {
     inline constexpr auto edgePaddingFactor = 1.0f / 3.0f;
     inline constexpr auto gapFactor         = 1.0f / 6.0f;
     inline constexpr auto popupBorderWidth  = button::buttonInsetWidth / 2.0f;
+    // JUCE's Label default border adds 5px of horizontal padding to the ComboBox text.
+    inline constexpr auto labelBorderWidth  = 5.0f;
 
     [[nodiscard]] inline juce::Rectangle<float> controlBounds(const juce::Rectangle<float> bounds) {
         return bounds.reduced(button::buttonInsetWidth);
@@ -37,6 +39,19 @@ namespace detail {
         return text;
     }
 
+    // Popup item bounds are face-sized rectangles (starting at the face edge), so the
+    // text insets mirror the ComboBox label without applying controlBounds a second time.
+    [[nodiscard]] inline juce::Rectangle<float> popupItemTextBounds(const juce::Rectangle<float> bounds) {
+        auto text             = bounds;
+        const auto padding    = text.getHeight() * edgePaddingFactor;
+        const auto gap        = text.getHeight() * gapFactor;
+        const auto arrowWidth = text.getHeight() * arrowHeightFactor * arrowAspectRatio;
+
+        text.removeFromLeft(padding + labelBorderWidth);
+        text.removeFromRight(padding + gap + arrowWidth + labelBorderWidth);
+        return text;
+    }
+
     inline void paintArrow(juce::Graphics& g, const juce::Rectangle<float> bounds) {
         const auto arrow = detail::arrowBounds(bounds);
         juce::Path arrowPath;
@@ -61,10 +76,9 @@ inline void paintPopupBackground(juce::Graphics& g, const int width, const int h
     const auto bounds = juce::Rectangle {0, 0, width, height}.toFloat();
     g.setColour(style_tokens::colors::menuBorder);
     g.fillRect(bounds);
-
-    const auto popupBounds = detail::controlBounds(bounds);
+    const auto inner = detail::controlBounds(bounds);
     g.setColour(style_tokens::colors::surface);
-    g.fillRect(popupBounds);
+    g.fillRect(inner);
 }
 
 }  // namespace tremolo::painters::combo_box
