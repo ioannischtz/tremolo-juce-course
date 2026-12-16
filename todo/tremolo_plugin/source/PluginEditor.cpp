@@ -49,7 +49,6 @@ PluginEditor::PluginEditor(PluginProcessor& p)
     outputGainSlider.setPopupDisplayEnabled(true, true, nullptr);
     outputGainSlider.setTextValueSuffix(" dB");
 
-    bypassLabel.setFontAndResize(typography::label(typography::Size::medium, typography::Emphasis::strong));
     bypassLabel.setColour(juce::Label::textColourId, style_tokens::colors::textMuted);
 
     addAndMakeVisible(background);
@@ -103,8 +102,8 @@ void PluginEditor::resized() {
     constexpr auto sliderPositionY = marginPx + logoH;
     const auto sliderCenterY       = sliderPositionY + (sliderHeight / 2);
 
-    constexpr auto waveformComboBoxH = logoH * 1.25f;
-    constexpr auto waveformComboBoxW = logoW * 1.25f;
+    constexpr auto waveformComboBoxH = static_cast<int>(logoH * 1.25f);
+    constexpr auto waveformComboBoxW = static_cast<int>(logoW * 1.25f);
     waveformComboBox.setSize(waveformComboBoxW, waveformComboBoxH);
     waveformComboBox.setTopLeftPosition(bounds.getX() + marginPx, sliderCenterY - (waveformComboBoxH / 2));
 
@@ -136,8 +135,8 @@ void PluginEditor::resized() {
         smallSliderHeight,
     });
 
-    constexpr auto bypassButtonHeight = logoH * 1.25f;
-    constexpr auto bypassButtonWidth  = logoW * 1.25f;
+    constexpr auto bypassButtonHeight = static_cast<int>(logoH * 1.25f);
+    constexpr auto bypassButtonWidth  = static_cast<int>(logoW * 1.25f);
     bypassButton.setSize(bypassButtonWidth, bypassButtonHeight);
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx,
                                      sliderPositionY + (sliderHeight / 2.0f) - (bypassButtonHeight / 2.0f));
