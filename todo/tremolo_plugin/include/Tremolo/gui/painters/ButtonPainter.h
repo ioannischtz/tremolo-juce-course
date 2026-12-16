@@ -23,7 +23,7 @@ inline void paintActiveButton(juce::Graphics& g, const juce::Rectangle<float>& b
     paintGradientButton(g, bounds, activeGradient, activeRadius);
     // paint the button text
     const auto textColor = style_tokens::colors::textOnAccent;
-    const auto font      = typography::control(typography::Size::medium, typography::Emphasis::strong);
+    const auto font      = typography::control(typography::Size::large, typography::Emphasis::strong);
     g.setColour(textColor);
     g.setFont(font);
 }
@@ -34,7 +34,7 @@ inline void paintPassiveButton(juce::Graphics& g, const juce::Rectangle<float>& 
     paintGradientButton(g, bounds, activeGradient, activeRadius);
     // paint the button text
     const auto textColor = style_tokens::colors::text;
-    const auto font      = typography::control(typography::Size::medium, typography::Emphasis::normal);
+    const auto font      = typography::control(typography::Size::large, typography::Emphasis::normal);
     g.setColour(textColor);
     g.setFont(font);
 }

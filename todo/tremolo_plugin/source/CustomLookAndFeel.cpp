@@ -50,11 +50,11 @@ void CustomLookAndFeel::positionComboBoxText(juce::ComboBox& comboBox, juce::Lab
 }
 
 juce::Font CustomLookAndFeel::getComboBoxFont(juce::ComboBox&) {
-    return juce::Font {typography::control()};
+    return juce::Font {typography::control(typography::Size::large, typography::Emphasis::strong)};
 }
 
 juce::Font CustomLookAndFeel::getPopupMenuFont() {
-    return juce::Font {typography::control()};
+    return juce::Font {typography::control(typography::Size::large, typography::Emphasis::strong)};
 }
 
 juce::PopupMenu::Options CustomLookAndFeel::getOptionsForComboBoxPopupMenu(juce::ComboBox& comboBox,
