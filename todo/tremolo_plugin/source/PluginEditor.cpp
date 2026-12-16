@@ -139,7 +139,8 @@ void PluginEditor::resized() {
     constexpr auto bypassButtonWidth  = static_cast<int>(logoW * 1.25f);
     bypassButton.setSize(bypassButtonWidth, bypassButtonHeight);
     bypassButton.setTopRightPosition(bounds.getWidth() - marginPx,
-                                     sliderPositionY + (sliderHeight / 2.0f) - (bypassButtonHeight / 2.0f));
+                                     sliderPositionY
+                                         + juce::roundToInt((sliderHeight / 2.0f) - (bypassButtonHeight / 2.0f)));
 
     constexpr auto lfoBoxHeight         = bgLfoBoxFullHeightPx / bgScaleFactor;
     constexpr auto lfoBoxOutlineWidthPx = 6;

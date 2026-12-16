@@ -47,6 +47,7 @@ void CustomLookAndFeel::positionComboBoxText(juce::ComboBox& comboBox, juce::Lab
     const auto textBounds     = painters::combo_box::detail::textBounds(comboBoxBounds).toNearestInt();
     labelToPosition.setBounds(textBounds);
     labelToPosition.setJustificationType(juce::Justification::centredLeft);
+    labelToPosition.setFont(getComboBoxFont(comboBox));
 }
 
 juce::Font CustomLookAndFeel::getComboBoxFont(juce::ComboBox&) {
