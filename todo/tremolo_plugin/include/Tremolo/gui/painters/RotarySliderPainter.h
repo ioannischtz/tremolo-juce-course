@@ -38,7 +38,7 @@ inline void paint(juce::Graphics& g,
                   const float rotaryStartAngle,
                   const float rotaryEndAngle,
                   juce::Slider&) {
-    const auto bounds = juce::Rectangle<float>(x, y, width, height);
+    const auto bounds = juce::Rectangle {x, y, width, height}.toFloat();
     // paintKnobCanal
     const auto knobCanalBounds = bounds.reduced(3.75f);
     detail::paintKnobCanal(g, knobCanalBounds);
