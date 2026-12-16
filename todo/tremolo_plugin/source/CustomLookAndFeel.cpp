@@ -60,22 +60,26 @@ juce::Font CustomLookAndFeel::getPopupMenuFont() {
 
 juce::PopupMenu::Options CustomLookAndFeel::getOptionsForComboBoxPopupMenu(juce::ComboBox& comboBox,
                                                                            juce::Label& label) {
+    juce::ignoreUnused(label);
+
     const auto bounds         = comboBox.getLocalBounds().toFloat();
     const auto face           = painters::combo_box::detail::controlBounds(bounds);
     const auto screenPosition = comboBox.getScreenPosition().toFloat();
-    const auto faceScreen     = face.translated(screenPosition.x, screenPosition.y);
+    const auto faceScreen     = face.translated(screenPosition.x, screenPosition.y).toNearestInt();
 
     const auto itemHeight = juce::roundToInt(face.getHeight());
     const auto itemWidth  = juce::roundToInt(face.getWidth());
-    const auto targetScreenArea = juce::Rectangle<int> {juce::roundToInt(faceScreen.getX()),
-                                                        juce::roundToInt(faceScreen.getBottom()),
-                                                        juce::roundToInt(faceScreen.getWidth()),
-                                                        1};
 
-    return LookAndFeel_V4::getOptionsForComboBoxPopupMenu(comboBox, label)
-        .withStandardItemHeight(itemHeight)
+    // Build options from scratch rather than chaining onto the base implementation:
+    // its withItemThatMustBeVisible() makes JUCE overlay the selected row on the target
+    // area, which shifts the popup upward for every selected item after the first.
+    return juce::PopupMenu::Options()
+        .withTargetComponent(&comboBox)
+        .withInitiallySelectedItem(comboBox.getSelectedId())
         .withMinimumWidth(itemWidth)
-        .withTargetScreenArea(targetScreenArea);
+        .withMaximumNumColumns(1)
+        .withStandardItemHeight(itemHeight)
+        .withTargetScreenArea(faceScreen);
 }
 
 void CustomLookAndFeel::getIdealPopupMenuItemSizeWithOptions(
